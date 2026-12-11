@@ -67,6 +67,7 @@ jobs:
           mkdir -p nutie
           cp "$SRC" nutie/nutie-release-unsigned.aab
           printf "branch=%s\ncommit=%s\nrun=%s\n" "$BRANCH_NAME" "$GITHUB_SHA" "$GITHUB_RUN_ID" > nutie/BUILD_INFO.txt
-          git add nutie
+          git rm -r -q --cached nutie/build 2>/dev/null || true
+          git add nutie/nutie-release-unsigned.aab nutie/BUILD_INFO.txt
           git commit -m "서명 전 누티 AAB ($BRANCH_NAME $GITHUB_SHA)" || exit 0
           git push origin ci-builds
