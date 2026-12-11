@@ -6,6 +6,8 @@ on:
   pull_request:
     paths: ['nutie/**', 'build.gradle.kts', 'settings.gradle.kts', '.github/workflows/nutie-android.yml']
   workflow_dispatch:
+permissions:
+  contents: write  # 서명 전 AAB를 ci-builds 브랜치에 올리기 위해 필요
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -50,3 +52,21 @@ jobs:
             nutie/build/outputs/bundle/release/*.aab
           retention-days: 14
           if-no-files-found: error
+      # 서명은 저장소 밖에서 한다(업로드 키를 GitHub에 두지 않는 경우).
+      # 서명 전 AAB(비밀 정보 없음)를 ci-builds 브랜치에 올려 git 으로 받을 수 있게 한다.
+      - name: Publish unsigned bundle to ci-builds branch
+        if: ${{ github.event_name != 'pull_request' && env.NUTIE_UPLOAD_KEYSTORE == '' }}
+        run: |
+          set -e
+          SRC="$GITHUB_WORKSPACE/nutie/build/outputs/bundle/release/nutie-release.aab"
+          BRANCH_NAME="${GITHUB_REF_NAME}"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git fetch origin ci-builds || true
+          if git rev-parse --verify origin/ci-builds >/dev/null 2>&1; then git switch -c ci-builds origin/ci-builds; else git switch --orphan ci-builds; git rm -rf . >/dev/null 2>&1 || true; fi
+          mkdir -p nutie
+          cp "$SRC" nutie/nutie-release-unsigned.aab
+          printf "branch=%s\ncommit=%s\nrun=%s\n" "$BRANCH_NAME" "$GITHUB_SHA" "$GITHUB_RUN_ID" > nutie/BUILD_INFO.txt
+          git add nutie
+          git commit -m "서명 전 누티 AAB ($BRANCH_NAME $GITHUB_SHA)" || exit 0
+          git push origin ci-builds
