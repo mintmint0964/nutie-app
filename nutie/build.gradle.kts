@@ -45,4 +45,6 @@ dependencies {
     // 구글 크롬 팀의 TWA 도우미 라이브러리(LauncherActivity·알림 위임·웹뷰 대체)
     implementation("com.google.androidbrowserhelper:androidbrowserhelper:2.5.0")
     implementation("androidx.appcompat:appcompat:1.7.0")
+    // 오래된 kotlin-stdlib-jdk7/jdk8 과 새 kotlin-stdlib 가 겹치지 않도록 버전을 맞춘다
+    implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.8.22"))
 }
