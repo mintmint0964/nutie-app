@@ -1,0 +1,54 @@
+[
+    {
+        "merged": "kr.nutie.app.nutie-debug-25:/drawable_ic_notification.xml.flat",
+        "source": "kr.nutie.app.nutie-main-27:/drawable/ic_notification.xml"
+    },
+    {
+        "merged": "kr.nutie.app.nutie-debug-25:/mipmap-hdpi_ic_launcher_round.png.flat",
+        "source": "kr.nutie.app.nutie-main-27:/mipmap-hdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "kr.nutie.app.nutie-debug-25:/mipmap-xxhdpi_ic_launcher_round.png.flat",
+        "source": "kr.nutie.app.nutie-main-27:/mipmap-xxhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "kr.nutie.app.nutie-debug-25:/mipmap-hdpi_ic_launcher.png.flat",
+        "source": "kr.nutie.app.nutie-main-27:/mipmap-hdpi/ic_launcher.png"
+    },
+    {
+        "merged": "kr.nutie.app.nutie-debug-25:/mipmap-xhdpi_ic_launcher_round.png.flat",
+        "source": "kr.nutie.app.nutie-main-27:/mipmap-xhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "kr.nutie.app.nutie-debug-25:/mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "kr.nutie.app.nutie-main-27:/mipmap-xxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "kr.nutie.app.nutie-debug-25:/mipmap-mdpi_ic_launcher.png.flat",
+        "source": "kr.nutie.app.nutie-main-27:/mipmap-mdpi/ic_launcher.png"
+    },
+    {
+        "merged": "kr.nutie.app.nutie-debug-25:/mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "kr.nutie.app.nutie-main-27:/mipmap-xhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "kr.nutie.app.nutie-debug-25:/drawable_splash.png.flat",
+        "source": "kr.nutie.app.nutie-main-27:/drawable/splash.png"
+    },
+    {
+        "merged": "kr.nutie.app.nutie-debug-25:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "kr.nutie.app.nutie-main-27:/mipmap-xxxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "kr.nutie.app.nutie-debug-25:/mipmap-mdpi_ic_launcher_round.png.flat",
+        "source": "kr.nutie.app.nutie-main-27:/mipmap-mdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "kr.nutie.app.nutie-debug-25:/xml_filepaths.xml.flat",
+        "source": "kr.nutie.app.nutie-main-27:/xml/filepaths.xml"
+    },
+    {
+        "merged": "kr.nutie.app.nutie-debug-25:/mipmap-xxxhdpi_ic_launcher_round.png.flat",
+        "source": "kr.nutie.app.nutie-main-27:/mipmap-xxxhdpi/ic_launcher_round.png"
+    }
+]
