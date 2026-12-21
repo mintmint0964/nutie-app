@@ -25,7 +25,8 @@
 |---|---|---|
 | 앱 서명 키(현재) | 구글이 보관(분실 걱정 없음) | `FB:34:31:BF:3D:DA:7C:57:D0:87:EC:EE:BF:2C:9E:7A:08:A7:50:99:A8:A1:DB:BC:83:3E:DB:92:C7:32:B1:BE` |
 | 이전 앱 서명 키(2026-09-14) | 구글이 보관 | `15:5F:A4:63:59:CB:4A:AB:63:6A:2F:E0:22:E7:AB:DC:31:61:64:CD:C8:85:B0:67:D2:28:91:43:D6:7F:86:8A` |
-| 업로드 키 | **운영자가 보관**(.jks 파일) | `3C:E9:55:34:81:CD:54:3E:B6:B5:6B:CA:45:34:66:8C:2F:09:6E:27:58:E2:2C:AE:F1:11:51:40:FC:16:07:2D` |
+| 업로드 키(새 키, 2026-12-21 재설정 요청) | **운영자가 보관** — 레노버 노트북 `C:\Users\mintm\NutieSigning\nutie-upload.jks`, 별칭 `nutie-upload` | `54:11:A6:1F:47:A1:5F:E8:C4:0F:BB:87:BF:F3:95:3D:F7:E6:8C:D8:C0:76:82:F2:CA:2F:8A:5C:7D:22:D1:BE` |
+| 업로드 키(예전, 분실) | 이전 노트북 초기화로 분실 | `3C:E9:55:34:81:CD:54:3E:B6:B5:6B:CA:45:34:66:8C:2F:09:6E:27:58:E2:2C:AE:F1:11:51:40:FC:16:07:2D` |
 
 - AAB는 **업로드 키**로 서명해서 올립니다. 위 업로드 키 지문과 다른 키로 서명하면 플레이 콘솔이 업로드를 거부합니다.
 - 내 .jks가 맞는 키인지 확인: `keytool -list -v -keystore 파일.jks` → SHA256 값이 위 업로드 키 지문과 같아야 함.
@@ -53,6 +54,7 @@
    jarsigner -verify nutie-release-unsigned.aab   (jar verified 확인)
    keytool -printcert -jarfile nutie-release-unsigned.aab   (SHA256이 업로드 키 지문과 같은지 확인)
    ```
+   - 레노버 노트북에서는 `C:\Users\mintm\NutieSigning\sign-nutie-aab.bat`을 더블클릭하면 해시 확인 → 키 확인 → 서명 → 검증까지 자동으로 하고, 비밀번호만 직접 입력합니다(새 AAB를 받으면 스크립트 안의 파일명·해시를 바꿔야 함).
 4. (선택) GitHub에서 바로 서명하려면 저장소 Settings → Secrets → Actions에 `NUTIE_UPLOAD_KEYSTORE_BASE64`(.jks를 base64), `NUTIE_UPLOAD_STORE_PASSWORD`, `NUTIE_UPLOAD_KEY_ALIAS`, `NUTIE_UPLOAD_KEY_PASSWORD` 등록.
 
 ## 5. 플레이 콘솔 올리기
