@@ -28,8 +28,9 @@
             <meta-data android:name="android.support.customtabs.trusted.SPLASH_SCREEN_FADE_OUT_DURATION" android:value="300" />
             <meta-data android:name="android.support.customtabs.trusted.FILE_PROVIDER_AUTHORITY" android:value="kr.nutie.app.fileprovider" />
             <meta-data android:name="android.support.customtabs.trusted.SCREEN_ORIENTATION" android:value="portrait" />
-            <!-- 크롬 등 TWA 지원 브라우저가 없으면 앱 안 웹뷰로 연다 -->
-            <meta-data android:name="android.support.customtabs.trusted.FALLBACK_STRATEGY" android:value="webview" />
+            <!-- 2026-12-21: TWA 를 못 쓰면(지원 브라우저 없음) 앱 안 웹뷰 대신 크롬 맞춤 탭(Custom Tabs)으로 연다.
+                 예전 웹뷰 앱(1.0.x)에서 Android 15+ 화면 잘림·떨림이 났기 때문에 웹뷰로 돌아가지 않게 한다. -->
+            <meta-data android:name="android.support.customtabs.trusted.FALLBACK_STRATEGY" android:value="customtabs" />
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -45,9 +46,6 @@
         </activity>
 
         <activity android:name="com.google.androidbrowserhelper.trusted.FocusActivity" />
-        <activity
-            android:name="com.google.androidbrowserhelper.trusted.WebViewFallbackActivity"
-            android:configChanges="orientation|screenSize" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

@@ -11,12 +11,13 @@
 - 누티 사이트의 푸시 알림(종 → 휴대폰 알림 켜기)이 앱 이름·아이콘으로 온다(크롬 알림 위임).
 - 주소창을 숨기려면 nutie.kr/.well-known/assetlinks.json 에 **플레이 콘솔 '앱 서명 키' SHA-256 지문**이 있어야 한다.
   누티 Railway 변수 `ANDROID_ASSETLINKS_SHA256` 에 지문을 넣으면 된다(여러 개면 쉼표).
-- 크롬이 없는 휴대폰은 앱 안 웹뷰로 연다.
+- TWA를 쓸 수 없는 휴대폰은 웹뷰가 아닌 크롬 맞춤 탭(Custom Tabs)으로 연다(2026-12-21 변경).
+- 빌드·서명·배포·진단 절차 전체: [docs/BUILD_AND_RELEASE.md](docs/BUILD_AND_RELEASE.md)
 
 ### 빌드(GitHub Actions: Build Nutie Android (TWA))
 - 저장소 Secrets 에 `NUTIE_UPLOAD_KEYSTORE_BASE64`(업로드 키 .jks 를 base64 로), `NUTIE_UPLOAD_STORE_PASSWORD`, `NUTIE_UPLOAD_KEY_ALIAS`, `NUTIE_UPLOAD_KEY_PASSWORD` 를 넣으면 서명된 AAB 가 만들어진다.
 - 결과물: Actions 실행 화면 → Artifacts → `nutie-android-번호` (debug APK, release AAB)
-- versionCode 는 플레이 콘솔에 이미 올린 번호보다 커야 한다(현재 10).
+- versionCode 는 플레이 콘솔에 이미 올린 번호보다 커야 한다(현재 10, 플레이 콘솔 최대 업로드 7 — 2026-12-21 확인).
 
 ## 급식사진 테스트
 1. Android Studio에서 프로젝트를 엽니다.
