@@ -4,13 +4,14 @@ plugins {
 
 android {
     namespace = "kr.nutie.app"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "kr.nutie.app"
         minSdk = 24
-        targetSdk = 35
+        targetSdk = 36
         // 2026-12-11: 웹뷰 앱(1.0.x) → 크롬 연결형(TWA) 2.0.0. 플레이 콘솔에 올린 버전보다 커야 한다.
+        // 2026-12-21: 구글 플레이는 2026-08-31부터 새 업로드에 targetSdk 36(Android 16) 이상을 요구한다.
         versionCode = 10
         versionName = "2.0.0"
     }
