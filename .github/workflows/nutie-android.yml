@@ -56,18 +56,32 @@ jobs:
       # 서명 전 AAB(비밀 정보 없음)를 ci-builds 브랜치에 올려 git 으로 받을 수 있게 한다.
       - name: Publish unsigned bundle to ci-builds branch
         if: ${{ github.event_name != 'pull_request' && env.NUTIE_UPLOAD_KEYSTORE == '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -e
           SRC="$GITHUB_WORKSPACE/nutie/build/outputs/bundle/release/nutie-release.aab"
           BRANCH_NAME="${GITHUB_REF_NAME}"
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          # 빌드 폴더와 섞이지 않도록 작업 폴더 밖(임시 폴더)에서 ci-builds 브랜치를 따로 받아 올린다.
+          OUT="$RUNNER_TEMP/ci-builds"
+          rm -rf "$OUT"
+          cd "$RUNNER_TEMP"
+          if git ls-remote --exit-code --heads "$REMOTE" ci-builds >/dev/null 2>&1; then
+            git clone -q --depth 1 --branch ci-builds "$REMOTE" "$OUT"
+            cd "$OUT"
+            git rm -r -q --ignore-unmatch .
+          else
+            mkdir -p "$OUT"
+            cd "$OUT"
+            git init -q -b ci-builds
+            git remote add origin "$REMOTE"
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git fetch origin ci-builds || true
-          if git rev-parse --verify origin/ci-builds >/dev/null 2>&1; then git switch -c ci-builds origin/ci-builds; else git switch --orphan ci-builds; git rm -rf . >/dev/null 2>&1 || true; fi
           mkdir -p nutie
           cp "$SRC" nutie/nutie-release-unsigned.aab
           printf "branch=%s\ncommit=%s\nrun=%s\n" "$BRANCH_NAME" "$GITHUB_SHA" "$GITHUB_RUN_ID" > nutie/BUILD_INFO.txt
-          git rm -r -q --cached nutie/build 2>/dev/null || true
-          git add nutie/nutie-release-unsigned.aab nutie/BUILD_INFO.txt
-          git commit -m "서명 전 누티 AAB ($BRANCH_NAME $GITHUB_SHA)" || exit 0
-          git push origin ci-builds
+          git add -A
+          git commit -q -m "서명 전 누티 AAB ($BRANCH_NAME $GITHUB_SHA)" || exit 0
+          git push -q origin ci-builds
