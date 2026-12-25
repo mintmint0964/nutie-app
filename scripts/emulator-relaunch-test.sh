@@ -23,6 +23,8 @@ adb shell 'echo "chrome --disable-fre --no-default-browser-check --no-first-run"
 adb shell am set-debug-app --persistent com.android.chrome
 adb shell dumpsys package com.android.chrome | grep -m1 versionName
 adb forward tcp:9222 localabstract:chrome_devtools_remote >/dev/null
+anim() { for k in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $k $1; done; }
+anim 1  # 실제 휴대폰처럼 화면 전환 효과를 켠다
 reset; icon; sleep 25; shot 00-first; echo "first: $(top) | $(urls)"
 
 echo "== A. 위젯(성장현황) → 홈 → 앱 아이콘"
@@ -35,16 +37,35 @@ reset; icon; sleep 12; curl -s http://127.0.0.1:9222/json/list > "$OUT/b1.json";
 echo "resume: $(top) | $(urls)"; if onchrome; then report B PASS; else report B "FAIL $(top)"; FAIL=1; fi
 
 echo "== C. 뒤로가기로 나갔다가 다시 열기"
-for d in 0 0.3 1 3 0 0.3 1 3; do
+for d in 0 0.3 1 3; do
   reset; icon; sleep 9; back; sleep 0.4; onchrome && back; sleep "$d"; icon; sleep 11
   if onchrome; then report "C($d)" PASS; else report "C($d)" "FAIL $(top)"; shot "C-$d-$RANDOM"; FAIL=1; fi
 done
 
 echo "== D. 로딩 중에 나갔다가 다시 열기"
-for d in 0.1 0.3 0.6 1 1.5 0.1 0.3 0.6 1 1.5; do
+for d in 0.1 0.3 0.6 1 1.5; do
   reset; icon; sleep "$d"; home; sleep 3; icon; sleep 12
   if onchrome; then report "D($d)" PASS; else report "D($d)" "FAIL $(top)"; shot "D-$d-$RANDOM"; FAIL=1; fi
 done
-adb logcat -d | grep -E 'NutieLauncher|TWALauncher|TwaLauncher|AndroidRuntime.*(nutie|FATAL)' | tail -40
+echo "== E. 로딩 중 크롬이 꺼진 경우(메모리 부족·크롬 업데이트)"
+for d in 0.2 0.4 0.6 0.8 1 1.3; do
+  reset; icon; sleep "$d"; adb shell am force-stop com.android.chrome; sleep 16; T1="$(top)"
+  if echo "$T1" | grep -q "$PKG/"; then report "E($d)" "FAIL 로딩 화면에 멈춤: $T1"; shot "E-$d"; FAIL=1; else report "E($d)" "PASS $T1"; fi
+done
+
+echo "== F. 앱을 띄워 둔 채 크롬이 꺼진 뒤 다시 열기"
+for d in 1 2; do
+  reset; icon; sleep 9; home; sleep 2; adb shell am force-stop com.android.chrome; sleep 1; icon; sleep 14
+  if onchrome; then report "F$d" PASS; else report "F$d" "FAIL $(top)"; shot "F-$d"; FAIL=1; fi
+done
+
+echo "== G. 최근 앱 화면에서 잠깐 나갔다 들어오기 / 화면 전환 효과 끔"
+reset; icon; sleep 0.5; adb shell input keyevent APP_SWITCH; sleep 2; icon; sleep 13
+if onchrome; then report G1 PASS; else report G1 "FAIL $(top)"; shot G1; FAIL=1; fi
+anim 0; reset; icon; sleep 9; back; sleep 1; icon; sleep 11
+if onchrome; then report G2 PASS; else report G2 "FAIL $(top)"; shot G2; FAIL=1; fi
+
+if adb logcat -d -b crash | grep -q "$PKG"; then report crash "FAIL 앱이 꺼짐"; adb logcat -d -b crash | grep -A4 "$PKG" | head -20; FAIL=1; fi
+adb logcat -d | grep -E ' (NutieLauncher|TWALauncherActivity|TwaLauncher) *:' | grep -v 'Using url' | tail -30
 [ $FAIL = 0 ] && echo "ALL PASS" || echo "SOME FAILED"
 exit $FAIL

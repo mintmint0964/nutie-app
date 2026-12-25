@@ -54,6 +54,13 @@
 
         <activity android:name="com.google.androidbrowserhelper.trusted.FocusActivity" />
 
+        <!-- 라이브러리가 앱을 열 때마다 이 화면을 켜고 끄므로 선언이 없으면 앱이 바로 꺼진다(2.8.0 가상 폰 시험에서 확인). -->
+        <activity
+            android:name="com.google.androidbrowserhelper.trusted.ManageDataLauncherActivity"
+            android:exported="false">
+            <meta-data android:name="android.support.customtabs.trusted.MANAGE_SPACE_URL" android:value="https://nutie.kr/" />
+        </activity>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="kr.nutie.app.fileprovider"
