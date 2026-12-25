@@ -1,3 +1,3 @@
-branch=feat/twa
-commit=f1439b689ac074e650b2145b862662be2f2c99cf
-run=50787440822
+branch=fix/twa-relaunch-stuck-loading
+commit=48a3a72ccdeb9d2b80cfc75241c5cab60390e80f
+run=51714119042
