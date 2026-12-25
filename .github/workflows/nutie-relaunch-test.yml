@@ -1,0 +1,55 @@
+name: Nutie relaunch test (emulator)
+on:
+  pull_request:
+    paths: ['nutie/**', 'scripts/emulator-relaunch-test.sh', '.github/workflows/nutie-relaunch-test.yml']
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  relaunch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        build: [current, fixed]
+    # current = 수정 전(PR 대상 브랜치). 비교용이라 실패해도 전체 검사는 막지 않는다.
+    continue-on-error: ${{ matrix.build == 'current' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: head
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.build == 'current' && github.event.pull_request.base.sha || github.sha }}
+          path: app
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Build debug APK
+        working-directory: app
+        run: gradle :nutie:assembleDebug --no-daemon --stacktrace
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Relaunch scenarios
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          script: bash head/scripts/emulator-relaunch-test.sh "$(ls app/nutie/build/outputs/apk/debug/*.apk | head -1)" shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: relaunch-${{ matrix.build }}
+          path: shots
+          retention-days: 7

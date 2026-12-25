@@ -1,10 +1,9 @@
 <resources>
+    <!-- TWA 시작 전 잠깐 보이는 창. 실제 화면은 크롬이 그린다. -->
     <style name="Theme.Nutie" parent="Theme.AppCompat.Light.NoActionBar">
-        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">@color/splash_background</item>
+        <item name="android:statusBarColor">@color/status_bar</item>
+        <item name="android:navigationBarColor">@color/navigation_bar</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowLightNavigationBar">true</item>
-        <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:navigationBarColor">@android:color/transparent</item>
-        <item name="android:windowActionModeOverlay">true</item>
     </style>
 </resources>
